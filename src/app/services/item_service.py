@@ -1,5 +1,6 @@
 """Service for loading and querying course items from JSON data."""
 
+# fix: bug in the dfs logic
 from dataclasses import dataclass
 
 import json
@@ -224,11 +225,11 @@ def get_item_by_id_dfs_iterative(
                 for lab in course.labs:
                     counter += 1
                     if lab.id == item_id:
-                        return FoundItem(lab, counter)
+                       return FoundItem(lab, counter)
 
                     for task in lab.tasks:
                         counter += 1
-                        if lab.id == item_id:
+                        if task.id == item_id:
                             return FoundItem(task, counter)
 
                         for step in task.steps:
